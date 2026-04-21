@@ -1,0 +1,404 @@
+/* X-CELERATOR ULTIMATE CSS 
+   Developed by Maaz Dev Studio (MDS©) 
+*/
+
+:root {
+    --bg: #030712;
+    --primary: #38bdf8;
+    --accent: #818cf8;
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.02);
+    --border: rgba(255, 255, 255, 0.08);
+    --nav-height: 80px;
+}
+
+/* 1. Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+}
+
+body {
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* 2. Global Overlays */
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#nebula-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Keeps it behind everything */
+    pointer-events: none;
+}
+
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+/* 3. Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    z-index: 500;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.links a:hover {
+    color: white;
+}
+
+.cta-nav {
+    padding: 10px 22px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cta-nav:hover {
+    background: var(--primary);
+}
+
+/* 4. Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 5% 60px;
+}
+
+.tagline {
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.85;
+    font-weight: 800;
+    letter-spacing: -5px;
+    margin-bottom: 30px;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+/* 5. Stats Section */
+.stats-section {
+    padding: 100px 5%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 50px 20px;
+    border-radius: 24px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.stat-card.active {
+    border-color: var(--primary);
+}
+
+.number {
+    font-size: 4.5rem;
+    font-weight: 800;
+}
+
+.symbol {
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-card p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* 6. Bento Grid Features */
+.features {
+    padding: 100px 5%;
+}
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+    margin-bottom: 60px;
+    letter-spacing: -2px;
+}
+/* --- Hero Actions (Buttons & Scroll) --- */
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.primary-btn {
+    padding: 18px 45px;
+    background: var(--primary);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+}
+
+.primary-btn:active {
+    transform: translateY(-1px);
+}
+
+.scroll-down {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* The Animated Line Under "Scroll to Explore" */
+.scroll-down::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--primary), transparent);
+    transform: translateX(-50%);
+    animation: scrollLine 2s infinite;
+}
+
+@keyframes scrollLine {
+    0% {
+        height: 0;
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+    50% {
+        height: 30px;
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        height: 0;
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+}
+
+/* Responsive Tweak for Hero Actions */
+@media (max-width: 640px) {
+    .primary-btn {
+        width: 100%;
+        padding: 15px 30px;
+    }
+}
+.bento-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 220px;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.bento-box {
+    opacity: 1 !important; /* Forces visibility */
+    transform: none !important; /* Removes any initial slide-in offset */
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: 0.3s ease; /* Keeps the hover effect only */
+}
+
+.bento-box:hover {
+    border-color: var(--accent);
+    background: rgba(129, 140, 248, 0.05);
+    transform: translateY(-5px);
+}
+
+.bento-box h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.bento-box p { font-size: 0.9rem; color: var(--text-dim); }
+
+/* Bento Logic */
+.tall { grid-row: span 2; }
+.wide { grid-column: span 2; }
+.full-wide { grid-column: span 4; }
+
+/* 7. Footer / CTA */
+.footer-cta {
+    padding: 150px 5%;
+}
+
+.cta-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #111827 0%, #030712 100%);
+    border: 1px solid var(--border);
+    padding: 80px 40px;
+    border-radius: 40px;
+    text-align: center;
+}
+
+.cta-card h2 { font-size: 3rem; margin-bottom: 20px; }
+.cta-card p { color: var(--text-dim); margin-bottom: 40px; }
+
+.input-group {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+.input-group input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 15px;
+    color: white;
+    border-radius: 8px;
+}
+
+.input-group button {
+    padding: 0 30px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* 8. Responsive Fixes */
+@media (max-width: 1024px) {
+    .bento-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .full-wide { grid-column: span 2; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 5rem; }
+}
+
+@media (max-width: 640px) {
+    .links { display: none; }
+    .hero h1 { font-size: 3.5rem; }
+    .bento-container {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+    .bento-box { height: 250px; }
+    .tall, .wide, .full-wide { grid-column: span 1; grid-row: span 1; }
+    .cta-card h2 { font-size: 2rem; }
+    .input-group { flex-direction: column; }
+}
